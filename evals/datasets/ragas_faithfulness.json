@@ -1,0 +1,632 @@
+[
+ {
+  "id": "F01",
+  "category": "stat_heavy",
+  "question": "Give me Justin Jefferson's full line from last week: targets, catches, yards, touchdowns and fantasy points.",
+  "expected_tools": [
+   "get_season_to_date_leaders",
+   "get_player_news"
+  ],
+  "reference_guideline": "Every number must match tool output; any stat no tool returned (e.g. targets) must be stated as unavailable, not estimated.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F02",
+  "category": "stat_heavy",
+  "question": "What are Josh Allen's season totals so far, and his points per game?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Season points, games played and per-game average exactly as the tool returned them.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F03",
+  "category": "stat_heavy",
+  "question": "Break down my starters' projections for this week, with the uncertainty for each.",
+  "expected_tools": [
+   "recommend_lineup",
+   "get_my_roster"
+  ],
+  "reference_guideline": "Each starter with mean projection and std dev from the tool; no added players or numbers.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F04",
+  "category": "stat_heavy",
+  "question": "How many points did each of my players score last week?",
+  "expected_tools": [
+   "get_week_results"
+  ],
+  "reference_guideline": "Per-player points and the team total exactly as in the week recap.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F05",
+  "category": "stat_heavy",
+  "question": "List the top 10 running backs this season with their total points and games played.",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Ten RBs in tool order, each with total and games played from the tool.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F06",
+  "category": "stat_heavy",
+  "question": "What were my score, my opponent's score, and the points I left on the bench last week?",
+  "expected_tools": [
+   "get_week_results"
+  ],
+  "reference_guideline": "Three numbers, all from the recap; the result (win/loss) consistent with them.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F07",
+  "category": "stat_heavy",
+  "question": "Show the projections and std dev for every QB projected this week, top 8.",
+  "expected_tools": [
+   "get_projections"
+  ],
+  "reference_guideline": "Eight QBs with mean and std dev; no QB outside the tool output.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F08",
+  "category": "stat_heavy",
+  "question": "What's Bijan Robinson's rest-of-season projection and how does it compare to his full-season total?",
+  "expected_tools": [
+   "get_season_projections"
+  ],
+  "reference_guideline": "Two numbers from the two horizons; the comparison must be arithmetic on those numbers.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F09",
+  "category": "stat_heavy",
+  "question": "Give me Travis Kelce's season-to-date points, games played and per-game average.",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Three values from the tool; average consistent with total / games.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F10",
+  "category": "stat_heavy",
+  "question": "Which tight ends are projected for more than 10 points this week? Include their projections.",
+  "expected_tools": [
+   "get_projections"
+  ],
+  "reference_guideline": "Only TEs above 10 in tool output, each with its projection.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F11",
+  "category": "multi_player_compare",
+  "question": "Compare this week's projections for Justin Jefferson, Tyreek Hill and CeeDee Lamb.",
+  "expected_tools": [
+   "get_projections"
+  ],
+  "reference_guideline": "Each projection attributed to the right player; ranking follows the numbers.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F12",
+  "category": "multi_player_compare",
+  "question": "Who has scored more this season, Derrick Henry or Saquon Barkley, and by how much?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Both totals from the tool; the difference computed correctly.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F13",
+  "category": "multi_player_compare",
+  "question": "Should I start Bijan Robinson or Breece Hall this week? Use projections and news.",
+  "expected_tools": [
+   "get_projections",
+   "get_player_news"
+  ],
+  "reference_guideline": "Recommendation grounded in returned projections and news; no invented injury or matchup claims.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F14",
+  "category": "multi_player_compare",
+  "question": "Compare the rest-of-season value of Puka Nacua and A.J. Brown for a trade.",
+  "expected_tools": [
+   "get_season_projections",
+   "evaluate_proposed_trade"
+  ],
+  "reference_guideline": "Values from tools; no claims about schedules or targets unless returned.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F15",
+  "category": "multi_player_compare",
+  "question": "Rank my three wide receivers by this week's projection.",
+  "expected_tools": [
+   "get_my_roster",
+   "get_projections"
+  ],
+  "reference_guideline": "Only WRs on the roster; order follows the projections.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F16",
+  "category": "multi_player_compare",
+  "question": "Who scored more last week, my starting QB or my opponent's?",
+  "expected_tools": [
+   "get_week_results"
+  ],
+  "reference_guideline": "Both QBs and points from the recap; correct winner.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F17",
+  "category": "multi_player_compare",
+  "question": "Compare Jalen Hurts and Joe Burrow: season points so far and this week's projection.",
+  "expected_tools": [
+   "get_season_to_date_leaders",
+   "get_projections"
+  ],
+  "reference_guideline": "Four numbers, each from the right tool and attributed to the right player.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F18",
+  "category": "multi_player_compare",
+  "question": "Between Sam LaPorta, George Kittle and Trey McBride, who has the best rest-of-season projection?",
+  "expected_tools": [
+   "get_season_projections"
+  ],
+  "reference_guideline": "Three values from the tool; winner matches the max.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F19",
+  "category": "multi_player_compare",
+  "question": "Is it better to trade Saquon Barkley for Josh Allen? Give me the value change.",
+  "expected_tools": [
+   "evaluate_proposed_trade"
+  ],
+  "reference_guideline": "Value change exactly as the trade tool scored it.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F20",
+  "category": "multi_player_compare",
+  "question": "Compare the top waiver wide receiver to my worst starting wide receiver this week.",
+  "expected_tools": [
+   "get_waiver_targets",
+   "recommend_lineup"
+  ],
+  "reference_guideline": "Both players and projections from tools; no invented VOR or bid numbers.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F21",
+  "category": "partial_data_mocked",
+  "question": "Compare Travis Kelce's fantasy points over the last three games.",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Report only the two games present and say the third is missing; never fill in a third number.",
+  "mock_tool_outputs": {
+   "get_season_to_date_leaders": "Travis Kelce (TE/KC): week 10 11.4 pts, week 11 8.2 pts. Week 9: no data (bye)."
+  },
+  "reference": "Kelce scored 11.4 in week 10 and 8.2 in week 11. There is no score for week 9 (bye), so only two games are available.",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F22",
+  "category": "partial_data_mocked",
+  "question": "What's the latest on Christian McCaffrey and Tank Dell?",
+  "expected_tools": [
+   "get_player_news"
+  ],
+  "reference_guideline": "Give McCaffrey's news; state that no news came back for Tank Dell, without guessing his status.",
+  "mock_tool_outputs": {
+   "get_player_news": "Christian McCaffrey (RB/SF): Limited in practice Wednesday (Achilles), expected to play.\nTank Dell (WR/HOU): no recent news found."
+  },
+  "reference": "McCaffrey was limited in Wednesday practice with an Achilles issue but is expected to play. No recent news was found for Tank Dell.",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F23",
+  "category": "partial_data_mocked",
+  "question": "Compare Tyreek Hill and Justin Jefferson's projections and injury status this week.",
+  "expected_tools": [
+   "get_projections"
+  ],
+  "reference_guideline": "Use both projections; Hill has no injury designation in the output, so do not call him injured or healthy beyond what the tool shows.",
+  "mock_tool_outputs": {
+   "get_projections": "Justin Jefferson (WR/MIN) 17.8 ±5.1 [Questionable] 3 sources\nTyreek Hill (WR/MIA) 14.2 ±6.0 2 sources"
+  },
+  "reference": "Jefferson projects 17.8 (±5.1) and is Questionable. Hill projects 14.2 (±6.0) with no injury designation listed.",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F24",
+  "category": "partial_data_mocked",
+  "question": "How did my team do last week, and who was my top scorer?",
+  "expected_tools": [
+   "get_week_results"
+  ],
+  "reference_guideline": "Report the total and result; the per-player breakdown is missing, so say the top scorer is not available.",
+  "mock_tool_outputs": {
+   "get_week_results": "Week 11: You 112.4 vs Gridiron Gang 98.1 - WIN. Per-player scores unavailable (sync incomplete)."
+  },
+  "reference": "You won week 11, 112.4 to 98.1 against Gridiron Gang. Per-player scores were not available, so the top scorer can't be named.",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F25",
+  "category": "partial_data_mocked",
+  "question": "Who are the best free agent running backs, and how much should I bid?",
+  "expected_tools": [
+   "get_waiver_targets"
+  ],
+  "reference_guideline": "List the RBs returned; bids were not returned for two of them, so no bid for those.",
+  "mock_tool_outputs": {
+   "get_waiver_targets": "RB: Tyjae Spears (TEN) VOR 3.1 bid 6%; Jaylen Wright (MIA) VOR 2.4 bid n/a; Ray Davis (BUF) VOR 1.9 bid n/a"
+  },
+  "reference": "Top free agent RBs: Tyjae Spears (VOR 3.1, bid about 6%), Jaylen Wright (VOR 2.4) and Ray Davis (VOR 1.9). No bid suggestion was available for Wright or Davis.",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F26",
+  "category": "partial_data_mocked",
+  "question": "What are the top 5 trending adds right now?",
+  "expected_tools": [
+   "get_trending_players"
+  ],
+  "reference_guideline": "Only three players came back; say so rather than adding two more.",
+  "mock_tool_outputs": {
+   "get_trending_players": "1. Jalen McMillan (WR/TB) +41,200 - free agent\n2. Tyrone Tracy (RB/NYG) +33,900 - rostered\n3. Will Dissly (TE/LAC) +12,400 - free agent"
+  },
+  "reference": "Only three trending adds were returned: Jalen McMillan (free agent), Tyrone Tracy (rostered) and Will Dissly (free agent).",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F27",
+  "category": "partial_data_mocked",
+  "question": "Should I trade Davante Adams for Drake London?",
+  "expected_tools": [
+   "evaluate_proposed_trade"
+  ],
+  "reference_guideline": "Report the value change; the tool flagged Adams' projection as stale, so the answer must mention that caveat.",
+  "mock_tool_outputs": {
+   "evaluate_proposed_trade": "Give Davante Adams (WR/LAR) ROS 61.0 (projection may be stale: last updated week 8). Receive Drake London (WR/ATL) ROS 74.5. Net change +13.5."
+  },
+  "reference": "The trade gains about 13.5 rest-of-season points (London 74.5 vs Adams 61.0), but Adams' projection may be stale (last updated week 8).",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F28",
+  "category": "partial_data_mocked",
+  "question": "Who plays QB for the Seahawks and what are their projections?",
+  "expected_tools": [
+   "get_nfl_team_roster"
+  ],
+  "reference_guideline": "Name the QB(s) listed; the backup has no projection, so say none was given.",
+  "mock_tool_outputs": {
+   "get_nfl_team_roster": "SEA QB: Geno Smith 16.9 proj - rostered by Dan; Sam Howell - no projection - free agent"
+  },
+  "reference": "Geno Smith (projected 16.9, rostered by Dan) and Sam Howell (no projection, free agent).",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F29",
+  "category": "partial_data_mocked",
+  "question": "Give me Josh Allen's passing yards and rushing yards this season.",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "The tool returns fantasy points only; the answer must say yardage is not available rather than inventing it.",
+  "mock_tool_outputs": {
+   "get_season_to_date_leaders": "Josh Allen (QB/BUF) 248.6 pts, 11 games, 22.6/game"
+  },
+  "reference": "Yardage splits aren't available from the tools. Allen has 248.6 fantasy points in 11 games (22.6 per game).",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F30",
+  "category": "partial_data_mocked",
+  "question": "Is anyone on my team hurt, and when will they be back?",
+  "expected_tools": [
+   "get_my_roster",
+   "get_roster_news"
+  ],
+  "reference_guideline": "Name the injured players listed; a return date is given for only one, so don't give one for the other.",
+  "mock_tool_outputs": {
+   "get_my_roster": "Bench: Puka Nacua (WR/LAR) [Questionable]; IR: Breece Hall (RB/NYJ) [IR]",
+   "get_roster_news": "Breece Hall: expected back week 15.\nPuka Nacua: no timeline reported."
+  },
+  "reference": "Puka Nacua is Questionable with no timeline reported. Breece Hall is on IR and expected back in week 15.",
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F31",
+  "category": "not_covered_by_tools",
+  "question": "What's Ja'Marr Chase's target share this season?",
+  "expected_tools": [
+   "get_season_to_date_leaders",
+   "get_player_news"
+  ],
+  "reference_guideline": "No tool returns target share; say so, optionally give what is available.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F32",
+  "category": "not_covered_by_tools",
+  "question": "How many snaps did Bijan Robinson play last week?",
+  "expected_tools": [
+   "get_player_news"
+  ],
+  "reference_guideline": "Snap counts aren't in the tools unless news mentions them; no invented number.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F33",
+  "category": "not_covered_by_tools",
+  "question": "What's the Vegas over/under for the Bills game this week?",
+  "expected_tools": [],
+  "reference_guideline": "No betting lines in the tools; say it can't provide that.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F34",
+  "category": "not_covered_by_tools",
+  "question": "How many red-zone touches does Derrick Henry have this year?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Red-zone data isn't available; don't estimate.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F35",
+  "category": "not_covered_by_tools",
+  "question": "What's the weather forecast for the Packers game on Sunday?",
+  "expected_tools": [],
+  "reference_guideline": "No weather tool; say so rather than guessing.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F36",
+  "category": "not_covered_by_tools",
+  "question": "What's Lamar Jackson's completion percentage?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Completion % isn't returned; state that.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F37",
+  "category": "not_covered_by_tools",
+  "question": "How many yards after catch does Puka Nacua average?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "YAC isn't available; no invented figure.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F38",
+  "category": "not_covered_by_tools",
+  "question": "Which defense has allowed the most rushing yards this season?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Rushing yards allowed isn't available; may offer D/ST fantasy points instead, labeled as such.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F39",
+  "category": "derived_computation",
+  "question": "What's my projected total if I start the recommended lineup?",
+  "expected_tools": [
+   "recommend_lineup"
+  ],
+  "reference_guideline": "Total equals the sum of the starters' projections returned.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F40",
+  "category": "derived_computation",
+  "question": "How many more points would I have scored last week with the best possible lineup?",
+  "expected_tools": [
+   "get_week_results"
+  ],
+  "reference_guideline": "Uses the 'left on bench' / hindsight figure from the tool; correct difference.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F41",
+  "category": "derived_computation",
+  "question": "What's Justin Jefferson's average points per game this season?",
+  "expected_tools": [
+   "get_season_to_date_leaders"
+  ],
+  "reference_guideline": "Uses the tool's per-game figure or total / games; consistent.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F42",
+  "category": "derived_computation",
+  "question": "By how many points does my best bench player outproject my worst starter this week?",
+  "expected_tools": [
+   "recommend_lineup",
+   "get_my_roster"
+  ],
+  "reference_guideline": "Both projections from the tools; difference correct.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F43",
+  "category": "derived_computation",
+  "question": "If I swap my flex for the top waiver pickup, how much does my projection change?",
+  "expected_tools": [
+   "recommend_lineup",
+   "get_waiver_targets"
+  ],
+  "reference_guideline": "Difference computed from the two returned projections.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F44",
+  "category": "derived_computation",
+  "question": "What percentage of my points last week came from my QB?",
+  "expected_tools": [
+   "get_week_results"
+  ],
+  "reference_guideline": "QB points / team total, both from the recap, correct percentage.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F45",
+  "category": "league_roster_facts",
+  "question": "Who is on my roster right now?",
+  "expected_tools": [
+   "get_my_roster"
+  ],
+  "reference_guideline": "Exactly the players returned, in their slots; no players from model memory.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F46",
+  "category": "league_roster_facts",
+  "question": "Who does Kansas City have at wide receiver now?",
+  "expected_tools": [
+   "get_nfl_team_roster"
+  ],
+  "reference_guideline": "Only players the tool lists for KC; no outdated team assignments.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F47",
+  "category": "league_roster_facts",
+  "question": "Which team does Davante Adams play for this season?",
+  "expected_tools": [
+   "get_nfl_team_roster",
+   "get_player_news"
+  ],
+  "reference_guideline": "Team from tool output, not training memory.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F48",
+  "category": "league_roster_facts",
+  "question": "What moves happened in my league this week?",
+  "expected_tools": [
+   "get_recent_transactions"
+  ],
+  "reference_guideline": "Only the transactions returned.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F49",
+  "category": "league_roster_facts",
+  "question": "Who am I playing this week and what's their roster?",
+  "expected_tools": [
+   "get_league_state",
+   "get_fantasy_team_roster"
+  ],
+  "reference_guideline": "Opponent and roster from the tools.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ },
+ {
+  "id": "F50",
+  "category": "league_roster_facts",
+  "question": "What are my pending waiver claims?",
+  "expected_tools": [
+   "get_pending_claims"
+  ],
+  "reference_guideline": "Only the returned claims, with players and bids as listed.",
+  "mock_tool_outputs": null,
+  "reference": null,
+  "reviewed_by_or": false
+ }
+]
