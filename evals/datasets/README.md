@@ -17,14 +17,7 @@ Tool calling and refusal are scored deterministically. Adversarial and consisten
 
 ## Ragas faithfulness dataset
 
-Tool outputs play the role of RAG's retrieved context. Run with `evals/run_ragas.py`:
-
-```
-uv add --dev ragas                              # once
-uv run python -m evals.run_ragas                # run the agent, save rows to evals/results/
-uv run python -m evals.run_ragas --score        # run + score
-uv run python -m evals.run_ragas --score-only evals/results/<file>.jsonl
-```
+Tool outputs play the role of RAG's retrieved context: each row is run through the agent, the tool outputs it received become `retrieved_contexts`, and its final answer becomes `response`.
 
 Categories (each built to tempt the agent to invent something):
 
@@ -40,6 +33,6 @@ Categories (each built to tempt the agent to invent something):
 Fields:
 - `reference_guideline`: what a faithful answer must and must not contain. Use it to write `reference` during curation.
 - `mock_tool_outputs`: for `partial_data_mocked` rows, those tools are replaced by these fixed outputs, so the case is reproducible. These rows already have a `reference`.
-- `reference`: needed for context recall and precision. Live rows get it during curation; until then only faithfulness is scored for them.
+- `reference`: needed for context recall and precision. Live rows get it during curation; until then only faithfulness can be scored for them.
 
-Metric priority: faithfulness first, then context recall. Answer relevancy is not run, because it needs an embeddings model and OpenRouter doesn't provide one.
+Metric priority: faithfulness first, then context recall.
